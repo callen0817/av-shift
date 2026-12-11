@@ -1,0 +1,2718 @@
+{
+  "generated_at": "2026-12-08T11:57:06.674995",
+  "models_ingested": 143,
+  "projects": [
+    {
+      "file": "2E88.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 623,
+        "doors": 65,
+        "windows": 68,
+        "columns": 0,
+        "beams": 449,
+        "slabs": 85,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.165,
+      "door_width_median_m": 0.965,
+      "window_width_median_m": 1.016
+    },
+    {
+      "file": "290 Islip.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.0254,
+      "counts": {
+        "walls": 203,
+        "doors": 15,
+        "windows": 21,
+        "columns": 14,
+        "beams": 118,
+        "slabs": 46,
+        "mep_segments": 214
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.965,
+      "window_width_median_m": 1.397
+    },
+    {
+      "file": "808 Brannan.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 68,
+        "doors": 16,
+        "windows": 9,
+        "columns": 10,
+        "beams": 198,
+        "slabs": 27,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.18,
+      "door_width_median_m": 1.007,
+      "window_width_median_m": 2.48
+    },
+    {
+      "file": "808 Brannan_Mezz.ifc",
+      "schema": "IFC4",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 84,
+        "doors": 1,
+        "windows": 0,
+        "columns": 200,
+        "beams": 670,
+        "slabs": 8,
+        "mep_segments": 20
+      },
+      "wall_thickness_median_m": 0.2,
+      "door_width_median_m": 1.45,
+      "window_width_median_m": null
+    },
+    {
+      "file": "model.ifc",
+      "schema": "IFC4",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 86,
+        "doors": 21,
+        "windows": 1,
+        "columns": 16,
+        "beams": 392,
+        "slabs": 31,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.18,
+      "door_width_median_m": 0.85,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2 E 88_STRUCT_14_REF.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 60,
+        "beams": 104,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2 E 88_MEP_14_REF.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 12,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 361
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2 E 88_ARCH.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 266,
+        "doors": 23,
+        "windows": 29,
+        "columns": 0,
+        "beams": 63,
+        "slabs": 47,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.956,
+      "window_width_median_m": 0.928
+    },
+    {
+      "file": "PERMANENT.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.001,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 97,
+        "beams": 2067,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "Permanent Steel.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.001,
+      "counts": {
+        "walls": 51,
+        "doors": 0,
+        "windows": 0,
+        "columns": 283,
+        "beams": 2069,
+        "slabs": 12,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2026.11.20 TPR Material Review.ifc",
+      "schema": "IFC4",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 154,
+        "doors": 0,
+        "windows": 0,
+        "columns": 266,
+        "beams": 3199,
+        "slabs": 31,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "1000 Ridgedale_Ladera Security.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 72,
+        "doors": 3,
+        "windows": 5,
+        "columns": 0,
+        "beams": 13,
+        "slabs": 4,
+        "mep_segments": 202
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 1.651,
+      "window_width_median_m": 1.946
+    },
+    {
+      "file": "1000 Ridgedale_Chevy Chase Main + ADU.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 386,
+        "doors": 27,
+        "windows": 13,
+        "columns": 72,
+        "beams": 345,
+        "slabs": 40,
+        "mep_segments": 435
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 1.041,
+      "window_width_median_m": 2.746
+    },
+    {
+      "file": "1000 Ridgedale_Ridgedale Main + ADU.ifc",
+      "schema": "IFC2X3",
+      "unit_scale_to_m": 0.3048,
+      "counts": {
+        "walls": 299,
+        "doors": 16,
+        "windows": 12,
+        "columns": 49,
+        "beams": 238,
+        "slabs": 27,
+        "mep_segments": 504
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 1.651,
+      "window_width_median_m": 2.321
+    },
+    {
+      "file": "2525_belmont_str_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 198,
+        "beams": 1014,
+        "slabs": 2,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "650_casuarina_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 95,
+        "doors": 12,
+        "windows": 7,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 14,
+        "mep_segments": 3
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 0.864
+    },
+    {
+      "file": "chelsea_factory_547_w_26_st_chelsea_factory_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 152,
+        "doors": 19,
+        "windows": 11,
+        "columns": 13,
+        "beams": 2773,
+        "slabs": 3,
+        "mep_segments": 23
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.996,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "eyes_on_park_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 64,
+        "doors": 6,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 2,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 1.016,
+      "window_width_median_m": null
+    },
+    {
+      "file": "paramount_theater_lobby_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 226,
+        "doors": 30,
+        "windows": 14,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 6,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.216,
+      "door_width_median_m": 1.859,
+      "window_width_median_m": 1.037
+    },
+    {
+      "file": "2_e_88_winfield_hall_garage_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 4,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_s95362000_0_central_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 16,
+        "doors": 0,
+        "windows": 0,
+        "columns": 189,
+        "beams": 499,
+        "slabs": 4,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "savignano_construction_services_stairs_25071_capital_stairs_r25_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 127,
+        "doors": 0,
+        "windows": 0,
+        "columns": 57,
+        "beams": 0,
+        "slabs": 14,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.356,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "85_js_dmo_ifc_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 198,
+        "beams": 630,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "85_js_existing_2021_07_14_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 256,
+        "doors": 3,
+        "windows": 15,
+        "columns": 91,
+        "beams": 11,
+        "slabs": 9,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.216,
+      "door_width_median_m": 1.246,
+      "window_width_median_m": 1.041
+    },
+    {
+      "file": "2_e_88_struct_for_export_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 32,
+        "doors": 1,
+        "windows": 0,
+        "columns": 91,
+        "beams": 462,
+        "slabs": 26,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.66,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2_e_88_basement_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 93,
+        "doors": 49,
+        "windows": 1,
+        "columns": 1,
+        "beams": 40,
+        "slabs": 10,
+        "mep_segments": 218
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 0.61
+    },
+    {
+      "file": "77_crescent_winfield_hall_winfield_hall_garage_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 280,
+        "doors": 21,
+        "windows": 79,
+        "columns": 153,
+        "beams": 577,
+        "slabs": 26,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.432,
+      "door_width_median_m": 0.957,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "1717_chevy_chase_lidar_scan_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 34,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "85_js_dmo_steel_ifc_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 198,
+        "beams": 632,
+        "slabs": 12,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "savignano_detention_center_45682_industry_bldg_74_cha_struc_r_22_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 1,
+        "slabs": 18,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "52_w_9th_st_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 37,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 83,
+        "slabs": 5,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "645_tuallitan_rd_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 164,
+        "doors": 30,
+        "windows": 3,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 13,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.817,
+      "window_width_median_m": 1.118
+    },
+    {
+      "file": "csl_lot_104_103_csl_lot_104_103_str_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 7,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_m95362000_0_central_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 5581
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_i95362000_0_central_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 21,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "77_crescent_winfield_hall_winfield_hall_garage_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 2,
+        "mep_segments": 186
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "90_furman_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 65,
+        "doors": 10,
+        "windows": 2,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 8,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 1.016,
+      "window_width_median_m": 1.038
+    },
+    {
+      "file": "18720_wakecrest_dr_18270_wakecrest_dr_str_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 112,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 13,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.352,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_a95362000_0_central_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 632,
+        "doors": 75,
+        "windows": 0,
+        "columns": 0,
+        "beams": 3,
+        "slabs": 16,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.124,
+      "door_width_median_m": 1.219,
+      "window_width_median_m": null
+    },
+    {
+      "file": "201_dekalb_ave_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 130,
+        "doors": 16,
+        "windows": 20,
+        "columns": 9,
+        "beams": 6,
+        "slabs": 14,
+        "mep_segments": 92
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 1.016
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013s_3dcs_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 250,
+        "beams": 1333,
+        "slabs": 29,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013p_3dpl_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 1013
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013a_3dps_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 858,
+        "doors": 33,
+        "windows": 0,
+        "columns": 35,
+        "beams": 114,
+        "slabs": 53,
+        "mep_segments": 5
+      },
+      "wall_thickness_median_m": 0.07,
+      "door_width_median_m": 1.829,
+      "window_width_median_m": null
+    },
+    {
+      "file": "777000_fasano_las_piedras_ogs_bedbath_upgrades_bldg_73_v23_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 762,
+        "doors": 146,
+        "windows": 137,
+        "columns": 60,
+        "beams": 194,
+        "slabs": 13,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.194,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.051
+    },
+    {
+      "file": "wpr_lot_g9_wasatch_peaks_ranch_residence_federated_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 166,
+        "doors": 5,
+        "windows": 0,
+        "columns": 13,
+        "beams": 0,
+        "slabs": 25,
+        "mep_segments": 146
+      },
+      "wall_thickness_median_m": 0.254,
+      "door_width_median_m": 0.911,
+      "window_width_median_m": null
+    },
+    {
+      "file": "savignano_detention_center_ogs_bedbath_upgrades_bldg_72_v23_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 864,
+        "doors": 156,
+        "windows": 135,
+        "columns": 60,
+        "beams": 194,
+        "slabs": 13,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.194,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.051
+    },
+    {
+      "file": "85_js_permanent_ifc_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 97,
+        "beams": 2572,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013m_3dmp_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 2126
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "anderson_alexander_house_31_east_pond_5_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 141,
+        "doors": 30,
+        "windows": 77,
+        "columns": 4,
+        "beams": 0,
+        "slabs": 5,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.121,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.079
+    },
+    {
+      "file": "15_horseshoe_rd_15_horseshoe_road_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 404,
+        "doors": 53,
+        "windows": 6,
+        "columns": 4,
+        "beams": 2,
+        "slabs": 18,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.737,
+      "window_width_median_m": 1.321
+    },
+    {
+      "file": "carroll_residence_v1_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 104,
+        "doors": 48,
+        "windows": 14,
+        "columns": 0,
+        "beams": 36,
+        "slabs": 51,
+        "mep_segments": 67
+      },
+      "wall_thickness_median_m": 0.254,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 0.94
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013t_3dt_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 1,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "anderson_alexander_bergdorf_goodman_mtm_corner_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 165,
+        "doors": 2,
+        "windows": 0,
+        "columns": 11,
+        "beams": 1,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.124,
+      "door_width_median_m": 0.8,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013a_3dti_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 779,
+        "doors": 33,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 117,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.108,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "malibu_rd_struct_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 56,
+        "doors": 0,
+        "windows": 0,
+        "columns": 154,
+        "beams": 304,
+        "slabs": 3,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.089,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "200_banker_st_200_banker_fed_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 39,
+        "doors": 10,
+        "windows": 4,
+        "columns": 4,
+        "beams": 72,
+        "slabs": 11,
+        "mep_segments": 89
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.902,
+      "window_width_median_m": 0.762
+    },
+    {
+      "file": "anderson_alexander_bergdorf_goodman_women_s_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 213,
+        "doors": 7,
+        "windows": 7,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.124,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 0.991
+    },
+    {
+      "file": "2_e_88_arch_for_export_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 724,
+        "doors": 83,
+        "windows": 92,
+        "columns": 0,
+        "beams": 518,
+        "slabs": 79,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.178,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 1.022
+    },
+    {
+      "file": "142_greene_st_142_g_core_and_shell_model_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 226,
+        "windows": 298,
+        "columns": 141,
+        "beams": 315,
+        "slabs": 1228,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": 0.953,
+      "window_width_median_m": 1.675
+    },
+    {
+      "file": "85_js_low_voltage_vtd_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 13,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.165,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "52_w_9th_st_02_output_vdc_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 138,
+        "doors": 10,
+        "windows": 15,
+        "columns": 20,
+        "beams": 322,
+        "slabs": 14,
+        "mep_segments": 183
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.916,
+      "window_width_median_m": 1.596
+    },
+    {
+      "file": "ocean_terrace_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 89,
+        "doors": 6,
+        "windows": 1,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.165,
+      "door_width_median_m": 2.134,
+      "window_width_median_m": 2.045
+    },
+    {
+      "file": "1000_ridgedale_ladera_security_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 89,
+        "doors": 4,
+        "windows": 5,
+        "columns": 10,
+        "beams": 27,
+        "slabs": 3,
+        "mep_segments": 240
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 1.375
+    },
+    {
+      "file": "201_dekalb_ave_million_goods_2_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 130,
+        "doors": 16,
+        "windows": 20,
+        "columns": 9,
+        "beams": 6,
+        "slabs": 14,
+        "mep_segments": 92
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 1.016
+    },
+    {
+      "file": "740_park_ave_4_5b_740_park_ave_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 404,
+        "doors": 87,
+        "windows": 39,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 117,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.902,
+      "window_width_median_m": 1.27
+    },
+    {
+      "file": "13956_aubrey_rd_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 2053,
+        "doors": 53,
+        "windows": 64,
+        "columns": 4,
+        "beams": 245,
+        "slabs": 76,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.524
+    },
+    {
+      "file": "740_park_ave_4_5b_740_park_ave_rvt_3_3_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 394,
+        "doors": 88,
+        "windows": 39,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 58,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.27
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013a_3dcs_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 5229,
+        "doors": 168,
+        "windows": 0,
+        "columns": 0,
+        "beams": 4,
+        "slabs": 27,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.124,
+      "door_width_median_m": 1.219,
+      "window_width_median_m": null
+    },
+    {
+      "file": "malibu_rd_malibu_mep_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 5,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 807
+      },
+      "wall_thickness_median_m": 0.108,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "ft_meade_e_bldg_3_w912dr19c0013m_3dmh_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 984
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "casa_del_mar_r23_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 112,
+        "doors": 50,
+        "windows": 0,
+        "columns": 34,
+        "beams": 0,
+        "slabs": 4,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 1.838,
+      "window_width_median_m": null
+    },
+    {
+      "file": "anderson_alexander_pacific_palisades_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 89,
+        "doors": 6,
+        "windows": 0,
+        "columns": 1,
+        "beams": 0,
+        "slabs": 4,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.098,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "85_js_rebar_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 1,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 553,
+        "slabs": 58,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "anderson_alexander_plaza_del_lago_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 240,
+        "doors": 19,
+        "windows": 28,
+        "columns": 23,
+        "beams": 30,
+        "slabs": 10,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.124,
+      "door_width_median_m": 0.918,
+      "window_width_median_m": 1.219
+    },
+    {
+      "file": "740_park_ave_4_5b_740_park_ave_rvt_3_3_centralcache_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 394,
+        "doors": 88,
+        "windows": 39,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 58,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.27
+    },
+    {
+      "file": "2121_avenue_of_the_stars_2121aos_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 680,
+        "doors": 60,
+        "windows": 18,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 22,
+        "mep_segments": 33
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.93,
+      "window_width_median_m": 1.477
+    },
+    {
+      "file": "2121_avenue_of_the_stars_2121aos_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 2380
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2121_avenue_of_the_stars_2121aos_str_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 190,
+        "beams": 981,
+        "slabs": 6,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "238_w_11_mwf_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 12,
+        "doors": 6,
+        "windows": 2,
+        "columns": 0,
+        "beams": 4,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.092,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "79_81_charles_sm_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 2308
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "savignano_detention_center_ogs_bedbath_upgrades_bldg_74_v23_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 759,
+        "doors": 140,
+        "windows": 136,
+        "columns": 65,
+        "beams": 423,
+        "slabs": 21,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.194,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.051
+    },
+    {
+      "file": "201_dekalb_ave_201_dekalb_interior_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 155,
+        "doors": 18,
+        "windows": 22,
+        "columns": 9,
+        "beams": 6,
+        "slabs": 15,
+        "mep_segments": 92
+      },
+      "wall_thickness_median_m": 0.178,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 1.016
+    },
+    {
+      "file": "79_81_charles_sm_3_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 27
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "nevill_park_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 548,
+        "doors": 51,
+        "windows": 41,
+        "columns": 2,
+        "beams": 0,
+        "slabs": 47,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.86,
+      "window_width_median_m": 1.05
+    },
+    {
+      "file": "79_81_charles_sm_1_edurgc_detached_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 6
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "79_81_charles_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 1409,
+        "doors": 100,
+        "windows": 55,
+        "columns": 0,
+        "beams": 4,
+        "slabs": 150,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.064,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 0.994
+    },
+    {
+      "file": "2_e_88_framing_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 154,
+        "doors": 4,
+        "windows": 0,
+        "columns": 0,
+        "beams": 194,
+        "slabs": 0,
+        "mep_segments": 4
+      },
+      "wall_thickness_median_m": 0.092,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": null
+    },
+    {
+      "file": "anderson_alexander_desert_hills_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 58,
+        "doors": 7,
+        "windows": 0,
+        "columns": 0,
+        "beams": 128,
+        "slabs": 0,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.108,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "1000_ridgedale_ridgedale_main_adu_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 332,
+        "doors": 18,
+        "windows": 12,
+        "columns": 49,
+        "beams": 329,
+        "slabs": 14,
+        "mep_segments": 657
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 2.248
+    },
+    {
+      "file": "fairway_villas_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 2170
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "fairway_villas_struct_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 224,
+        "doors": 0,
+        "windows": 0,
+        "columns": 74,
+        "beams": 157,
+        "slabs": 44,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.2,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "qatar_national_theater_qnt_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 924,
+        "doors": 36,
+        "windows": 258,
+        "columns": 303,
+        "beams": 61,
+        "slabs": 98,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.2,
+      "door_width_median_m": 1.417,
+      "window_width_median_m": 2.2
+    },
+    {
+      "file": "2_park_pl_pinnacle_2_park_pl_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 1313,
+        "doors": 90,
+        "windows": 191,
+        "columns": 8,
+        "beams": 12,
+        "slabs": 34,
+        "mep_segments": 1
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 0.61
+    },
+    {
+      "file": "2_park_pl_pinnacle_2_park_pl_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 4177
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2_park_pl_pinnacle_2_park_pl_str_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 165,
+        "doors": 0,
+        "windows": 0,
+        "columns": 83,
+        "beams": 1376,
+        "slabs": 79,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "harriman_502_locey_ln_harriman_fed_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 133,
+        "doors": 8,
+        "windows": 0,
+        "columns": 16,
+        "beams": 60,
+        "slabs": 4,
+        "mep_segments": 615
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "1000_ridgedale_chevy_chase_main_adu_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 492,
+        "doors": 29,
+        "windows": 13,
+        "columns": 67,
+        "beams": 437,
+        "slabs": 36,
+        "mep_segments": 1172
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 2.102
+    },
+    {
+      "file": "1354_lachman_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 573,
+        "doors": 37,
+        "windows": 33,
+        "columns": 0,
+        "beams": 2446,
+        "slabs": 63,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.14,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 1.676
+    },
+    {
+      "file": "1354_lachman_mep_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 1936
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "stag_lodge_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 979,
+        "doors": 58,
+        "windows": 31,
+        "columns": 41,
+        "beams": 403,
+        "slabs": 43,
+        "mep_segments": 691
+      },
+      "wall_thickness_median_m": 0.089,
+      "door_width_median_m": 0.838,
+      "window_width_median_m": 1.473
+    },
+    {
+      "file": "harriman_502_locey_ln_harriman_fed_250519_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 133,
+        "doors": 8,
+        "windows": 0,
+        "columns": 16,
+        "beams": 60,
+        "slabs": 4,
+        "mep_segments": 612
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "harriman_502_locey_ln_harriman_fed_250521_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 133,
+        "doors": 8,
+        "windows": 0,
+        "columns": 16,
+        "beams": 60,
+        "slabs": 4,
+        "mep_segments": 612
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "238_w_11_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 500
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "238_w_11_struct_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 121,
+        "doors": 0,
+        "windows": 0,
+        "columns": 37,
+        "beams": 13,
+        "slabs": 7,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.305,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "fairway_villas_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 312,
+        "doors": 84,
+        "windows": 48,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 20,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.133,
+      "door_width_median_m": 0.895,
+      "window_width_median_m": 1.45
+    },
+    {
+      "file": "malibu_rd_struct_02_struct_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 38,
+        "doors": 0,
+        "windows": 0,
+        "columns": 153,
+        "beams": 386,
+        "slabs": 9,
+        "mep_segments": 5
+      },
+      "wall_thickness_median_m": 0.095,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "22_pleasant_ridge_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 884,
+        "doors": 139,
+        "windows": 110,
+        "columns": 23,
+        "beams": 6,
+        "slabs": 144,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.159,
+      "door_width_median_m": 0.864,
+      "window_width_median_m": 0.762
+    },
+    {
+      "file": "22_pleasant_ridge_mep_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 546
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "79_81_charles_str_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 69,
+        "doors": 0,
+        "windows": 0,
+        "columns": 1549,
+        "beams": 5085,
+        "slabs": 37,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "79_81_charles_mep_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 5827
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "77_crescent_winfield_hall_winfield_hall_main_house_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 2,
+        "mep_segments": 2059
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2_e_88_struct_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 33,
+        "doors": 1,
+        "windows": 0,
+        "columns": 121,
+        "beams": 565,
+        "slabs": 44,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.66,
+      "window_width_median_m": null
+    },
+    {
+      "file": "2_e_88_arch_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 890,
+        "doors": 130,
+        "windows": 96,
+        "columns": 0,
+        "beams": 820,
+        "slabs": 95,
+        "mep_segments": 1
+      },
+      "wall_thickness_median_m": 0.165,
+      "door_width_median_m": 0.699,
+      "window_width_median_m": 1.016
+    },
+    {
+      "file": "dproj_20200003_aysam_garage_taco_aysam_garage_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 17,
+        "doors": 3,
+        "windows": 0,
+        "columns": 2,
+        "beams": 76,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.194,
+      "door_width_median_m": 0.864,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_22003_51_loma_vista_loma_vista_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 45,
+        "doors": 12,
+        "windows": 3,
+        "columns": 9,
+        "beams": 0,
+        "slabs": 5,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.762,
+      "window_width_median_m": 1.524
+    },
+    {
+      "file": "dproj_2021024_reveal_6668_blakemore_6888_blakemore_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 70,
+        "doors": 18,
+        "windows": 5,
+        "columns": 6,
+        "beams": 13,
+        "slabs": 7,
+        "mep_segments": 18
+      },
+      "wall_thickness_median_m": 0.254,
+      "door_width_median_m": 0.711,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "dproj_22028_ghana_house_ghana_asofa_house_20220514_2023_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 67,
+        "doors": 29,
+        "windows": 33,
+        "columns": 7,
+        "beams": 0,
+        "slabs": 30,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.15,
+      "door_width_median_m": 0.915,
+      "window_width_median_m": 2.1
+    },
+    {
+      "file": "dproj_2021015_rc_535_lincoln_535_lincoln_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 61,
+        "doors": 20,
+        "windows": 23,
+        "columns": 6,
+        "beams": 0,
+        "slabs": 3,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.095,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 0.762
+    },
+    {
+      "file": "dproj_2021022_rc_2558_sundown_sundown_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 144,
+        "doors": 28,
+        "windows": 29,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 55,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.838,
+      "window_width_median_m": 1.0
+    },
+    {
+      "file": "dproj_22008_1252_crescent_1252_crescent_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 61,
+        "doors": 16,
+        "windows": 32,
+        "columns": 4,
+        "beams": 38,
+        "slabs": 18,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.102,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 1.0
+    },
+    {
+      "file": "dproj_22002_6022_redman_6022_redman_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 41,
+        "doors": 12,
+        "windows": 18,
+        "columns": 47,
+        "beams": 115,
+        "slabs": 24,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.181,
+      "door_width_median_m": 0.996,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "dproj_22030_1801_court_ave_20220613_1801_court_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 100,
+        "doors": 21,
+        "windows": 46,
+        "columns": 10,
+        "beams": 134,
+        "slabs": 48,
+        "mep_segments": 6
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.787,
+      "window_width_median_m": 0.61
+    },
+    {
+      "file": "dproj_22005_23_crestview_crestview_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 36,
+        "doors": 14,
+        "windows": 11,
+        "columns": 10,
+        "beams": 8,
+        "slabs": 9,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.121,
+      "door_width_median_m": 0.762,
+      "window_width_median_m": 1.219
+    },
+    {
+      "file": "dproj_2021018_ddi_9259_robin_9259_robin_mechenical_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 874,
+        "doors": 1,
+        "windows": 0,
+        "columns": 50,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 334
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 1.118,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_22009_635_baker_635_bakerst_central_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 0,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 1,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": null,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_2021025_arc_2800_casitas_rexfordindustrial_r20_v2021_11_18_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 267,
+        "doors": 129,
+        "windows": 74,
+        "columns": 20,
+        "beams": 188,
+        "slabs": 25,
+        "mep_segments": 263
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.0
+    },
+    {
+      "file": "dproj_2021013_rc_8053_quoit_8053_quoit_final_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 120,
+        "doors": 25,
+        "windows": 9,
+        "columns": 1,
+        "beams": 0,
+        "slabs": 13,
+        "mep_segments": 4
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "dproj_22001_8053_quoit_8053_quoit_final_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 120,
+        "doors": 25,
+        "windows": 9,
+        "columns": 1,
+        "beams": 0,
+        "slabs": 13,
+        "mep_segments": 4
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 0.813,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "dproj_22004_921_millwood_20220307_921_millwood_adu_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 104,
+        "doors": 26,
+        "windows": 30,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 18,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.838,
+      "window_width_median_m": 0.762
+    },
+    {
+      "file": "dproj_22017_3338_waverly_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 123,
+        "doors": 40,
+        "windows": 58,
+        "columns": 66,
+        "beams": 200,
+        "slabs": 54,
+        "mep_segments": 82
+      },
+      "wall_thickness_median_m": 0.152,
+      "door_width_median_m": 0.81,
+      "window_width_median_m": 0.66
+    },
+    {
+      "file": "dproj_20220430_22016_4084_kansas_st_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 151,
+        "doors": 63,
+        "windows": 48,
+        "columns": 74,
+        "beams": 236,
+        "slabs": 46,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.124,
+      "door_width_median_m": 0.762,
+      "window_width_median_m": 0.835
+    },
+    {
+      "file": "dproj_2021018_ddi_9259_robin_2021_09_02_9259_robin_model_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 303,
+        "doors": 73,
+        "windows": 9,
+        "columns": 3,
+        "beams": 0,
+        "slabs": 82,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.172,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 1.448
+    },
+    {
+      "file": "dproj_desert_designs_yurt_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 101,
+        "doors": 4,
+        "windows": 5,
+        "columns": 1,
+        "beams": 0,
+        "slabs": 6,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 2.438,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "dproj_desert_designs_yurt_small_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 87,
+        "doors": 10,
+        "windows": 5,
+        "columns": 1,
+        "beams": 0,
+        "slabs": 8,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": 0.914
+    },
+    {
+      "file": "dproj_desert_designs_cali_house_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 28,
+        "doors": 9,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 14,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.305,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_desert_designs_cali_house_xsmall_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 23,
+        "doors": 5,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 13,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_desert_designs_cali_house_small_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 23,
+        "doors": 8,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 14,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.305,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_25014_doyle_stucco_church_stucco_r24_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 201,
+        "doors": 10,
+        "windows": 0,
+        "columns": 29,
+        "beams": 82,
+        "slabs": 6,
+        "mep_segments": 232
+      },
+      "wall_thickness_median_m": 0.203,
+      "door_width_median_m": 0.914,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_25005_rcg_el_paseo_73190_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 239,
+        "doors": 15,
+        "windows": 0,
+        "columns": 24,
+        "beams": 33,
+        "slabs": 25,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.146,
+      "door_width_median_m": 0.953,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_25005_rcg_el_paseo_73190_mepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 0,
+        "doors": 5,
+        "windows": 0,
+        "columns": 0,
+        "beams": 0,
+        "slabs": 0,
+        "mep_segments": 5
+      },
+      "wall_thickness_median_m": null,
+      "door_width_median_m": 0.559,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_25005_rcg_el_paseo_73190_asmepf_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 239,
+        "doors": 20,
+        "windows": 0,
+        "columns": 24,
+        "beams": 33,
+        "slabs": 25,
+        "mep_segments": 5
+      },
+      "wall_thickness_median_m": 0.146,
+      "door_width_median_m": 0.953,
+      "window_width_median_m": null
+    },
+    {
+      "file": "dproj_24033_fg_liberty_house_20241111_liberty_house_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 134,
+        "doors": 21,
+        "windows": 18,
+        "columns": 16,
+        "beams": 26,
+        "slabs": 31,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.127,
+      "door_width_median_m": 1.524,
+      "window_width_median_m": 0.825
+    },
+    {
+      "file": "dproj_24010_rmi_hearst_corp_rmi_hearst_corp_bh_rvt_gt.json",
+      "schema": "RVT_GT_JSON",
+      "unit_scale_to_m": 1.0,
+      "counts": {
+        "walls": 185,
+        "doors": 26,
+        "windows": 56,
+        "columns": 8,
+        "beams": 203,
+        "slabs": 17,
+        "mep_segments": 0
+      },
+      "wall_thickness_median_m": 0.229,
+      "door_width_median_m": 0.859,
+      "window_width_median_m": 0.78
+    }
+  ],
+  "distributions": {
+    "wall_thickness_all_m": {
+      "count": 25931,
+      "min": 0.04,
+      "p10": 0.065,
+      "median": 0.153,
+      "mean": 0.168,
+      "p90": 0.372,
+      "max": 0.965,
+      "modes": [
+        0.059,
+        0.105,
+        0.152,
+        0.2,
+        0.25,
+        0.305,
+        0.356,
+        0.508,
+        0.559,
+        0.61
+      ]
+    },
+    "wall_thickness_exterior_m": {
+      "count": 12540,
+      "min": 0.04,
+      "p10": 0.062,
+      "median": 0.176,
+      "mean": 0.194,
+      "p90": 0.417,
+      "max": 0.965,
+      "modes": [
+        0.051,
+        0.108,
+        0.152,
+        0.194,
+        0.305,
+        0.356
+      ]
+    },
+    "wall_thickness_interior_m": {
+      "count": 13221,
+      "min": 0.04,
+      "p10": 0.067,
+      "median": 0.132,
+      "mean": 0.144,
+      "p90": 0.293,
+      "max": 0.85,
+      "modes": [
+        0.041,
+        0.095,
+        0.124,
+        0.156,
+        0.194,
+        0.356
+      ]
+    },
+    "wall_height_m": {
+      "count": 31287,
+      "min": 0.4,
+      "p10": 1.018,
+      "median": 3.178,
+      "mean": 3.116,
+      "p90": 5.336,
+      "max": 9.918,
+      "modes": [
+        0.438,
+        2.33,
+        2.762,
+        2.965,
+        3.626,
+        4.499
+      ]
+    },
+    "door_width_m": {
+      "count": 3427,
+      "min": 0.457,
+      "p10": 0.675,
+      "median": 0.915,
+      "mean": 1.012,
+      "p90": 1.836,
+      "max": 3.15,
+      "modes": [
+        0.61,
+        0.83,
+        0.914,
+        0.965,
+        1.041,
+        1.651,
+        1.778,
+        1.956
+      ]
+    },
+    "door_height_m": {
+      "count": 3350,
+      "min": 1.702,
+      "p10": 1.991,
+      "median": 2.302,
+      "mean": 2.335,
+      "p90": 2.784,
+      "max": 3.48,
+      "modes": [
+        2.065,
+        2.159,
+        2.362,
+        2.515,
+        3.016
+      ]
+    },
+    "window_width_m": {
+      "count": 2837,
+      "min": 0.3,
+      "p10": 0.599,
+      "median": 1.172,
+      "mean": 1.299,
+      "p90": 3.363,
+      "max": 4.98,
+      "modes": [
+        0.646,
+        0.809,
+        1.016,
+        1.118,
+        1.764,
+        1.93,
+        2.434,
+        3.198
+      ]
+    },
+    "window_height_m": {
+      "count": 2822,
+      "min": 0.312,
+      "p10": 0.655,
+      "median": 1.63,
+      "mean": 1.668,
+      "p90": 3.113,
+      "max": 3.975,
+      "modes": [
+        0.57,
+        1.74,
+        2.261,
+        2.521,
+        2.877,
+        3.626
+      ]
+    },
+    "window_sill_m": {
+      "count": 2290,
+      "min": 0.0,
+      "p10": 0.111,
+      "median": 0.807,
+      "mean": 0.896,
+      "p90": 1.788,
+      "max": 2.15,
+      "modes": [
+        0.0,
+        0.267,
+        0.394,
+        0.721,
+        1.038
+      ]
+    },
+    "column_dim_m": {
+      "count": 7628,
+      "min": 0.08,
+      "p10": 0.102,
+      "median": 0.272,
+      "mean": 0.311,
+      "p90": 0.892,
+      "max": 1.799,
+      "modes": [
+        0.102,
+        0.2,
+        0.26,
+        0.355,
+        0.6,
+        0.7
+      ]
+    },
+    "beam_width_m": {
+      "count": 13788,
+      "min": 0.05,
+      "p10": 0.071,
+      "median": 0.156,
+      "mean": 0.164,
+      "p90": 0.382,
+      "max": 0.992,
+      "modes": [
+        0.1,
+        0.16,
+        0.216,
+        0.305,
+        0.387,
+        0.454
+      ]
+    },
+    "beam_depth_m": {
+      "count": 13788,
+      "min": 0.081,
+      "p10": 0.107,
+      "median": 0.276,
+      "mean": 0.324,
+      "p90": 0.846,
+      "max": 1.498,
+      "modes": [
+        0.16,
+        0.22,
+        0.3,
+        0.394,
+        0.622,
+        0.882
+      ]
+    },
+    "slab_thickness_m": {
+      "count": 2045,
+      "min": 0.041,
+      "p10": 0.054,
+      "median": 0.15,
+      "mean": 0.158,
+      "p90": 0.369,
+      "max": 0.77,
+      "modes": [
+        0.051,
+        0.102,
+        0.15,
+        0.229,
+        0.3
+      ]
+    },
+    "story_height_m": {
+      "count": 389,
+      "min": 2.112,
+      "p10": 2.349,
+      "median": 3.369,
+      "mean": 3.526,
+      "p90": 5.063,
+      "max": 6.452,
+      "modes": [
+        2.267,
+        3.048,
+        3.333,
+        3.726,
+        4.0,
+        4.877
+      ]
+    },
+    "mep_duct_dim_m": {
+      "count": 8873,
+      "min": 0.016,
+      "p10": 0.086,
+      "median": 0.267,
+      "mean": 0.312,
+      "p90": 0.708,
+      "max": 1.473,
+      "modes": [
+        0.022,
+        0.085,
+        0.152,
+        0.254,
+        0.374,
+        0.457,
+        0.508,
+        0.914
+      ]
+    },
+    "mep_pipe_dim_m": {
+      "count": 32102,
+      "min": 0.015,
+      "p10": 0.019,
+      "median": 0.044,
+      "mean": 0.05,
+      "p90": 0.122,
+      "max": 0.508,
+      "modes": [
+        0.025,
+        0.064,
+        0.102,
+        0.152,
+        0.203,
+        0.254
+      ]
+    }
+  }
+}

@@ -27,3 +27,7 @@ python launch.py
 # Headless smoke test:
 QT_QPA_PLATFORM=offscreen python launch.py --smoke-test
 ```
+
+### Automated Scan-to-BIM Engine & Revit 2024–2027 (`AV Tools` Ribbon)
+- Full Tri-Modal Scan-to-BIM pipeline (`core/`, `scripts/process_scan_bundle.py`, `data/learned_priors_corpus.json`) with FP16 hybrid panorama vision, 24-bit `.nvr` depth fusion, exact-dimension Revit family duplication, and native IFC4 export.
+- **Revit 2024–2027 Ribbon**: Run `install_revit.bat` (or add `AV Tools.extension` to pyRevit Custom Extension Directories). This adds the **AV Shift** and **Learn from Final RVT** buttons to the **AV Tools** ribbon tab (creating the tab automatically if it does not exist, or adding to the existing **AV Tools** ribbon alongside `AV Tools XNF` / `AV Snap`).
