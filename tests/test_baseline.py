@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +22,7 @@ class TestShiftBaseline(unittest.TestCase):
             ShiftConfig(dx=float("nan")).validate()
 
     def test_shift_and_export_roundtrip(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             root = Path(tmp)
             src = root / "input.ply"
             pts = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]], dtype=np.float64)
@@ -40,6 +41,8 @@ class TestShiftBaseline(unittest.TestCase):
             self.assertTrue(out.exists())
             reloaded = load_dataset(out, root / "cache2")
             np.testing.assert_allclose(reloaded.points, expected, atol=1e-9)
+            del data, result, reloaded
+            gc.collect()
 
 
 if __name__ == "__main__":
