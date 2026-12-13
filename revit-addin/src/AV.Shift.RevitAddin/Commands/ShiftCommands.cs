@@ -1,0 +1,394 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Autodesk.Revit.Attributes;
+using Autodesk.Revit.DB;
+using Autodesk.Revit.DB.Structure;
+using Autodesk.Revit.UI;
+using Microsoft.Win32;
+
+namespace AV.Shift.RevitAddin.Commands
+{
+    internal static class ShiftHelpers
+    {
+        public const double MetersToFeet = 1.0 / 0.3048;
+        public const double FeetToMeters = 0.3048;
+
+        public static string? FindRepoRoot()
+        {
+            foreach (string envKey in new[] { "AV_SHIFT_ROOT", "REISOURCE_SCAN2BIM_ROOT" })
+            {
+                string? val = Environment.GetEnvironmentVariable(envKey);
+                if (!string.IsNullOrWhiteSpace(val) && File.Exists(Path.Combine(val, "scripts", "process_scan_bundle.py")))
+                {
+                    return val;
+                }
+            }
+
+            string? cur = Path.GetDirectoryName(typeof(ShiftHelpers).Assembly.Location);
+            for (int i = 0; i < 8 && !string.IsNullOrEmpty(cur); i++)
+            {
+                if (File.Exists(Path.Combine(cur, "scripts", "process_scan_bundle.py")))
+                {
+                    return cur;
+                }
+                cur = Path.GetDirectoryName(cur);
+            }
+
+            return null;
+        }
+
+        public static string ResolvePythonExe(string repoRoot)
+        {
+            string venvPy = Path.Combine(repoRoot, ".venv", "Scripts", "python.exe");
+            return File.Exists(venvPy) ? venvPy : "python";
+        }
+
+        public static (int ExitCode, string Output) RunProcess(string fileName, string arguments, string workingDirectory)
+        {
+            var psi = new ProcessStartInfo
+            {
+                FileName = fileName,
+                Arguments = arguments,
+                WorkingDirectory = workingDirectory,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true,
+            };
+            using var proc = Process.Start(psi)!;
+            string stdout = proc.StandardOutput.ReadToEnd();
+            string stderr = proc.StandardError.ReadToEnd();
+            proc.WaitForExit();
+            return (proc.ExitCode, (stdout + "\n" + stderr).Trim());
+        }
+
+        public static double GetParamMeters(Element? elem, BuiltInParameter bip, double fallback)
+        {
+            if (elem == null) return fallback;
+            try
+            {
+                Parameter? p = elem.get_Parameter(bip);
+                if (p != null && p.HasValue)
+                {
+                    return Math.Round(p.AsDouble() * FeetToMeters, 4);
+                }
+            }
+            catch
+            {
+                // Ignore missing parameters across families
+            }
+            return fallback;
+        }
+    }
+
+    [Transaction(TransactionMode.Manual)]
+    public sealed class CommandAutoBuildFromScan : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        {
+            UIDocument? uidoc = commandData.Application.ActiveUIDocument;
+            if (uidoc == null || uidoc.Document == null)
+            {
+                TaskDialog.Show("AV Shift", "Please open a Revit project document first.");
+                return Result.Cancelled;
+            }
+            Document doc = uidoc.Document;
+
+            string? repoRoot = ShiftHelpers.FindRepoRoot();
+            if (string.IsNullOrEmpty(repoRoot))
+            {
+                TaskDialog.Show(
+                    "AV Shift",
+                    "Could not locate the AV Shift Python engine.\nSet the AV_SHIFT_ROOT environment variable to your av-shift folder.");
+                return Result.Failed;
+            }
+
+            var cloudDlg = new OpenFileDialog
+            {
+                Title = "AV Shift — Select Point Cloud for Auto-Build",
+                Filter = "Point Clouds (*.e57;*.las;*.laz;*.ply;*.npz)|*.e57;*.las;*.laz;*.ply;*.npz|All Files (*.*)|*.*",
+            };
+            if (cloudDlg.ShowDialog() != true)
+            {
+                return Result.Cancelled;
+            }
+            string cloudPath = cloudDlg.FileName;
+
+            string? bundlePath = null;
+            TaskDialogResult useBundle = TaskDialog.Show(
+                "AV Shift",
+                "Do you also have a NavVis .bundle archive for Panorama Vision + 24-bit Depth Fusion?",
+                TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No);
+            if (useBundle == TaskDialogResult.Yes)
+            {
+                var bundleDlg = new OpenFileDialog
+                {
+                    Title = "AV Shift — Select NavVis .bundle Archive (Optional)",
+                    Filter = "NavVis Bundles (*.bundle;*.zip)|*.bundle;*.zip|All Files (*.*)|*.*",
+                };
+                if (bundleDlg.ShowDialog() == true)
+                {
+                    bundlePath = bundleDlg.FileName;
+                }
+            }
+
+            string outDir = Path.Combine(Path.GetTempPath(), "av_shift_s2b_" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            Directory.CreateDirectory(outDir);
+
+            string pythonExe = ShiftHelpers.ResolvePythonExe(repoRoot!);
+            string scriptPath = Path.Combine(repoRoot!, "scripts", "process_scan_bundle.py");
+            string args = $"\"{scriptPath}\" --input \"{cloudPath}\" --out \"{outDir}\"";
+            if (!string.IsNullOrEmpty(bundlePath))
+            {
+                args += $" --bundle \"{bundlePath}\"";
+            }
+
+            var (exitCode, procOut) = ShiftHelpers.RunProcess(pythonExe, args, repoRoot!);
+            if (exitCode != 0)
+            {
+                TaskDialog.Show("AV Shift Error", $"Scan-to-BIM extraction failed (exit {exitCode}):\n\n{procOut}");
+                return Result.Failed;
+            }
+
+            string? manifestPath = Directory.GetFiles(outDir, "*_bim_manifest.json").FirstOrDefault();
+            if (string.IsNullOrEmpty(manifestPath))
+            {
+                TaskDialog.Show("AV Shift", $"Extraction completed, but no *_bim_manifest.json was found in:\n{outDir}");
+                return Result.Failed;
+            }
+
+            int createdLevels = 0, createdWalls = 0, createdDoors = 0, createdWindows = 0;
+            using (JsonDocument jdoc = JsonDocument.Parse(File.ReadAllText(manifestPath)))
+            using (var tx = new Transaction(doc, "AV Shift — Auto-Build from Scan"))
+            {
+                tx.Start();
+                JsonElement root = jdoc.RootElement;
+
+                var levelMap = new Dictionary<string, Level>(StringComparer.OrdinalIgnoreCase);
+                foreach (Level existing in new FilteredElementCollector(doc).OfClass(typeof(Level)).Cast<Level>())
+                {
+                    levelMap[existing.Name] = existing;
+                }
+
+                if (root.TryGetProperty("levels", out JsonElement levelsEl) && levelsEl.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement lv in levelsEl.EnumerateArray())
+                    {
+                        string name = lv.TryGetProperty("name", out var nEl) ? (nEl.GetString() ?? "Level") : "Level";
+                        double elevM = lv.TryGetProperty("elevation_m", out var eEl) ? eEl.GetDouble() : 0.0;
+                        if (!levelMap.ContainsKey(name))
+                        {
+                            Level created = Level.Create(doc, elevM * ShiftHelpers.MetersToFeet);
+                            try { created.Name = name; } catch { }
+                            levelMap[name] = created;
+                            createdLevels++;
+                        }
+                    }
+                }
+
+                Level defaultLevel = levelMap.Values.OrderBy(l => l.Elevation).First();
+                WallType? defaultWallType = new FilteredElementCollector(doc)
+                    .OfClass(typeof(WallType))
+                    .Cast<WallType>()
+                    .FirstOrDefault(wt => wt.Kind == WallKind.Basic);
+
+                FamilySymbol? doorSymbol = new FilteredElementCollector(doc)
+                    .OfCategory(BuiltInCategory.OST_Doors)
+                    .OfClass(typeof(FamilySymbol))
+                    .Cast<FamilySymbol>()
+                    .FirstOrDefault();
+                FamilySymbol? windowSymbol = new FilteredElementCollector(doc)
+                    .OfCategory(BuiltInCategory.OST_Windows)
+                    .OfClass(typeof(FamilySymbol))
+                    .Cast<FamilySymbol>()
+                    .FirstOrDefault();
+
+                var wallById = new Dictionary<string, Wall>(StringComparer.OrdinalIgnoreCase);
+
+                if (defaultWallType != null && root.TryGetProperty("walls", out JsonElement wallsEl) && wallsEl.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement w in wallsEl.EnumerateArray())
+                    {
+                        if (!w.TryGetProperty("start", out var sEl) || !w.TryGetProperty("end", out var eEl)) continue;
+                        double sx = sEl[0].GetDouble() * ShiftHelpers.MetersToFeet;
+                        double sy = sEl[1].GetDouble() * ShiftHelpers.MetersToFeet;
+                        double ex = eEl[0].GetDouble() * ShiftHelpers.MetersToFeet;
+                        double ey = eEl[1].GetDouble() * ShiftHelpers.MetersToFeet;
+                        double baseZ = (w.TryGetProperty("base_z", out var bzEl) ? bzEl.GetDouble() : 0.0) * ShiftHelpers.MetersToFeet;
+                        double heightFt = (w.TryGetProperty("height", out var hEl) ? hEl.GetDouble() : 2.7) * ShiftHelpers.MetersToFeet;
+
+                        var p0 = new XYZ(sx, sy, baseZ);
+                        var p1 = new XYZ(ex, ey, baseZ);
+                        if (p0.DistanceTo(p1) < 0.05) continue;
+
+                        Level hostLevel = levelMap.Values.OrderBy(l => Math.Abs(l.Elevation - baseZ)).FirstOrDefault() ?? defaultLevel;
+                        Wall wall = Wall.Create(doc, Line.CreateBound(p0, p1), defaultWallType.Id, hostLevel.Id, Math.Max(0.5, heightFt), baseZ - hostLevel.Elevation, false, false);
+                        createdWalls++;
+                        if (w.TryGetProperty("id", out var idEl) && idEl.GetString() is string wid)
+                        {
+                            wallById[wid] = wall;
+                        }
+                    }
+                }
+
+                void PlaceOpenings(string propName, FamilySymbol? sym, ref int counter)
+                {
+                    if (sym == null || !root.TryGetProperty(propName, out JsonElement arr) || arr.ValueKind != JsonValueKind.Array) return;
+                    if (!sym.IsActive) sym.Activate();
+                    foreach (JsonElement op in arr.EnumerateArray())
+                    {
+                        if (!op.TryGetProperty("position", out var posEl)) continue;
+                        double px = posEl[0].GetDouble() * ShiftHelpers.MetersToFeet;
+                        double py = posEl[1].GetDouble() * ShiftHelpers.MetersToFeet;
+                        double pz = (posEl.GetArrayLength() >= 3 ? posEl[2].GetDouble() : 0.0) * ShiftHelpers.MetersToFeet;
+                        var pt = new XYZ(px, py, pz);
+                        Wall? host = null;
+                        if (op.TryGetProperty("host_wall_id", out var hwEl) && hwEl.GetString() is string hwid && wallById.TryGetValue(hwid, out var found))
+                        {
+                            host = found;
+                        }
+                        if (host != null)
+                        {
+                            Level hostLevel = doc.GetElement(host.LevelId) as Level ?? defaultLevel;
+                            doc.Create.NewFamilyInstance(pt, sym, host, hostLevel, StructuralType.NonStructural);
+                            counter++;
+                        }
+                    }
+                }
+
+                PlaceOpenings("doors", doorSymbol, ref createdDoors);
+                PlaceOpenings("windows", windowSymbol, ref createdWindows);
+
+                tx.Commit();
+            }
+
+            TaskDialog.Show(
+                "AV Shift — Complete",
+                $"Built native Revit elements from scan:\n\n" +
+                $"• Levels: {createdLevels}\n" +
+                $"• Walls: {createdWalls}\n" +
+                $"• Doors: {createdDoors}\n" +
+                $"• Windows: {createdWindows}\n\n" +
+                $"Full manifest & IFC4 output saved in:\n{outDir}");
+            return Result.Succeeded;
+        }
+    }
+
+    [Transaction(TransactionMode.ReadOnly)]
+    public sealed class CommandLearnFromRvt : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        {
+            UIDocument? uidoc = commandData.Application.ActiveUIDocument;
+            if (uidoc == null || uidoc.Document == null)
+            {
+                TaskDialog.Show("AV Shift", "Please open a finished Revit model first.");
+                return Result.Cancelled;
+            }
+            Document doc = uidoc.Document;
+
+            string? repoRoot = ShiftHelpers.FindRepoRoot();
+            if (string.IsNullOrEmpty(repoRoot))
+            {
+                TaskDialog.Show(
+                    "AV Shift",
+                    "Could not locate the AV Shift Python engine.\nSet the AV_SHIFT_ROOT environment variable to your av-shift folder.");
+                return Result.Failed;
+            }
+
+            string slug = Regex.Replace(doc.Title ?? "ActiveRevitProject", @"[^a-zA-Z0-9_]+", "_").Trim('_');
+            if (string.IsNullOrEmpty(slug)) slug = "project";
+
+            var levels = new FilteredElementCollector(doc)
+                .OfCategory(BuiltInCategory.OST_Levels)
+                .WhereElementIsNotElementType()
+                .Cast<Level>()
+                .Select(l => new { name = l.Name, elevation_m = Math.Round(l.Elevation * ShiftHelpers.FeetToMeters, 4) })
+                .ToList();
+
+            var walls = new List<object>();
+            foreach (Wall w in new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Walls).WhereElementIsNotElementType().Cast<Wall>())
+            {
+                if (w.Location is not LocationCurve lc || lc.Curve == null) continue;
+                XYZ p0 = lc.Curve.GetEndPoint(0);
+                XYZ p1 = lc.Curve.GetEndPoint(1);
+                walls.Add(new
+                {
+                    id = w.Id.ToString(),
+                    start = new[] { Math.Round(p0.X * ShiftHelpers.FeetToMeters, 4), Math.Round(p0.Y * ShiftHelpers.FeetToMeters, 4) },
+                    end = new[] { Math.Round(p1.X * ShiftHelpers.FeetToMeters, 4), Math.Round(p1.Y * ShiftHelpers.FeetToMeters, 4) },
+                    base_z = Math.Round(p0.Z * ShiftHelpers.FeetToMeters, 4),
+                    thickness = Math.Round(w.Width * ShiftHelpers.FeetToMeters, 4),
+                    height = ShiftHelpers.GetParamMeters(w, BuiltInParameter.WALL_USER_HEIGHT_PARAM, 2.7),
+                });
+            }
+
+            List<object> CollectOpenings(BuiltInCategory bic)
+            {
+                var list = new List<object>();
+                foreach (FamilyInstance fi in new FilteredElementCollector(doc).OfCategory(bic).WhereElementIsNotElementType().OfClass(typeof(FamilyInstance)).Cast<FamilyInstance>())
+                {
+                    if (fi.Location is not LocationPoint lp || lp.Point == null) continue;
+                    XYZ pt = lp.Point;
+                    double wm = ShiftHelpers.GetParamMeters(fi.Symbol, BuiltInParameter.DOOR_WIDTH, 0.0);
+                    if (wm <= 0.01) wm = ShiftHelpers.GetParamMeters(fi.Symbol, BuiltInParameter.WINDOW_WIDTH, 0.91);
+                    double hm = ShiftHelpers.GetParamMeters(fi.Symbol, BuiltInParameter.DOOR_HEIGHT, 0.0);
+                    if (hm <= 0.01) hm = ShiftHelpers.GetParamMeters(fi.Symbol, BuiltInParameter.WINDOW_HEIGHT, 2.13);
+                    list.Add(new
+                    {
+                        position = new[] { Math.Round(pt.X * ShiftHelpers.FeetToMeters, 4), Math.Round(pt.Y * ShiftHelpers.FeetToMeters, 4), Math.Round(pt.Z * ShiftHelpers.FeetToMeters, 4) },
+                        width = wm,
+                        height = hm,
+                    });
+                }
+                return list;
+            }
+
+            var doors = CollectOpenings(BuiltInCategory.OST_Doors);
+            var windows = CollectOpenings(BuiltInCategory.OST_Windows);
+
+            var payload = new
+            {
+                project = slug,
+                source = "av_shift_native_addin",
+                levels,
+                walls,
+                doors,
+                windows,
+            };
+
+            string tmpDir = Path.Combine(Path.GetTempPath(), "av_shift_learn_" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            Directory.CreateDirectory(tmpDir);
+            string gtPath = Path.Combine(tmpDir, $"{slug}_rvt_gt.json");
+            File.WriteAllText(gtPath, JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true }));
+
+            string pythonExe = ShiftHelpers.ResolvePythonExe(repoRoot!);
+            string priorsPath = Path.Combine(repoRoot!, "data", "learned_priors_corpus.json");
+            string scriptPath = Path.Combine(repoRoot!, "scripts", "ingest_ifc_priors.py");
+            var (exitCode, procOut) = ShiftHelpers.RunProcess(
+                pythonExe,
+                $"\"{scriptPath}\" --rvt-gt \"{gtPath}\" --out \"{priorsPath}\" --merge-existing",
+                repoRoot!);
+
+            if (exitCode == 0)
+            {
+                TaskDialog.Show(
+                    "AV Shift — Learned!",
+                    $"Successfully learned from '{doc.Title}'!\n\n" +
+                    $"• Walls: {walls.Count}\n" +
+                    $"• Doors: {doors.Count}\n" +
+                    $"• Windows: {windows.Count}\n\n" +
+                    $"Merged into: {priorsPath}");
+                return Result.Succeeded;
+            }
+
+            TaskDialog.Show("AV Shift Error", $"Failed to merge priors (exit {exitCode}):\n\n{procOut}");
+            return Result.Failed;
+        }
+    }
+}

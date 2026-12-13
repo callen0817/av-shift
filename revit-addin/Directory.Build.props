@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <Product>AV Shift</Product>
+    <Company>Artificial Vision, Inc.</Company>
+    <Authors>Artificial Vision, Inc.</Authors>
+    <Copyright>Copyright (c) 2026 Artificial Vision, Inc. All rights reserved.</Copyright>
+    <Description>AV Tools - AV Shift native C# Revit add-in for automated Scan-to-BIM and continuous learning from Revit models (Revit 2024 to current, no pyRevit required).</Description>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>
