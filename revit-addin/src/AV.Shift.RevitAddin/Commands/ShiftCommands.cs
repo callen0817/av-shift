@@ -29,7 +29,21 @@ namespace AV.Shift.RevitAddin.Commands
                 }
             }
 
-            string? cur = Path.GetDirectoryName(typeof(ShiftHelpers).Assembly.Location);
+            string? asmDir = Path.GetDirectoryName(typeof(ShiftHelpers).Assembly.Location);
+            if (!string.IsNullOrEmpty(asmDir))
+            {
+                // Bundled engine installed alongside net48 / net8.0-windows / net10.0-windows
+                string parentDir = Path.GetDirectoryName(asmDir) ?? asmDir;
+                foreach (string candidate in new[] { Path.Combine(parentDir, "engine"), Path.Combine(asmDir, "engine") })
+                {
+                    if (File.Exists(Path.Combine(candidate, "scripts", "process_scan_bundle.py")))
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            string? cur = asmDir;
             for (int i = 0; i < 8 && !string.IsNullOrEmpty(cur); i++)
             {
                 if (File.Exists(Path.Combine(cur, "scripts", "process_scan_bundle.py")))
@@ -44,8 +58,20 @@ namespace AV.Shift.RevitAddin.Commands
 
         public static string ResolvePythonExe(string repoRoot)
         {
+            string? envPy = Environment.GetEnvironmentVariable("AV_SHIFT_PYTHON");
+            if (!string.IsNullOrWhiteSpace(envPy) && File.Exists(envPy)) return envPy;
+
             string venvPy = Path.Combine(repoRoot, ".venv", "Scripts", "python.exe");
-            return File.Exists(venvPy) ? venvPy : "python";
+            if (File.Exists(venvPy)) return venvPy;
+
+            string? shiftRoot = Environment.GetEnvironmentVariable("AV_SHIFT_ROOT");
+            if (!string.IsNullOrWhiteSpace(shiftRoot))
+            {
+                string rootVenv = Path.Combine(shiftRoot, ".venv", "Scripts", "python.exe");
+                if (File.Exists(rootVenv)) return rootVenv;
+            }
+
+            return "python";
         }
 
         public static (int ExitCode, string Output) RunProcess(string fileName, string arguments, string workingDirectory)

@@ -56,12 +56,30 @@ foreach ($legacyExt in @("AV Shift.extension", "AVShift.extension", "AV_Shift.ex
     }
 }
 
-# 2. Copy compiled binaries into %APPDATA%\Autodesk\Revit\Addins\AVTools\AVShift
+# 2. Copy compiled binaries and bundled Python engine into %APPDATA%\Autodesk\Revit\Addins\AVTools\AVShift
 if (Test-Path $InstallCoreDir) { Remove-Item -Path $InstallCoreDir -Recurse -Force }
 foreach ($tfm in @("net48", "net8.0-windows", "net10.0-windows")) {
     $dst = Join-Path $InstallCoreDir $tfm
     New-Item -ItemType Directory -Path $dst -Force | Out-Null
     Copy-Item -Path (Join-Path $SourceBinRoot "$tfm\*") -Destination $dst -Recurse -Force
+}
+
+$EngineSrc = Join-Path $ScriptDir "engine"
+if (-not (Test-Path $EngineSrc)) {
+    $RepoParent = Split-Path -Parent $ScriptDir
+    if (Test-Path (Join-Path $RepoParent "scripts\process_scan_bundle.py")) {
+        $EngineSrc = $RepoParent
+    }
+}
+if (Test-Path (Join-Path $EngineSrc "scripts\process_scan_bundle.py")) {
+    $EngineDst = Join-Path $InstallCoreDir "engine"
+    New-Item -ItemType Directory -Path "$EngineDst\core","$EngineDst\scripts","$EngineDst\data" -Force | Out-Null
+    Copy-Item -Path (Join-Path $EngineSrc "core\*.py") -Destination "$EngineDst\core\" -Force
+    Copy-Item -Path (Join-Path $EngineSrc "scripts\*.py") -Destination "$EngineDst\scripts\" -Force
+    if (Test-Path (Join-Path $EngineSrc "data\learned_priors_corpus.json")) {
+        Copy-Item -Path (Join-Path $EngineSrc "data\learned_priors_corpus.json") -Destination "$EngineDst\data\" -Force
+    }
+    Write-Host "  [+] Installed bundled Scan-to-BIM engine -> $EngineDst"
 }
 
 # 3. Write AVTools_Shift.addin for Revit 2024, 2025, 2026, 2027 (and any detected newer year)
