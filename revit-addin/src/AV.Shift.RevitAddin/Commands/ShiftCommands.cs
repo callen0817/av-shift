@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
+using Autodesk.Revit.DB.PointClouds;
 using Autodesk.Revit.DB.Structure;
 using Autodesk.Revit.UI;
 using Microsoft.Win32;
@@ -110,6 +111,48 @@ namespace AV.Shift.RevitAddin.Commands
             }
             return fallback;
         }
+
+        public static int ExtractRevitPointCloudsToPly(IList<PointCloudInstance> clouds, string outPlyPath)
+        {
+            var plane = Plane.CreateByNormalAndOrigin(XYZ.BasisZ, new XYZ(0, 0, -1e6));
+            PointCloudFilter filter = PointCloudFilterFactory.CreateMultiPlaneFilter(new List<Plane> { plane });
+
+            var xyzList = new List<float>(300_000);
+            int maxPerCloud = Math.Max(100_000, 999_999 / Math.Max(1, clouds.Count));
+
+            foreach (PointCloudInstance pc in clouds)
+            {
+                Transform tr = pc.GetTransform();
+                PointCollection pts = pc.GetPoints(filter, 0.05, maxPerCloud);
+                foreach (CloudPoint cp in pts)
+                {
+                    XYZ w = tr.OfPoint(new XYZ(cp.X, cp.Y, cp.Z));
+                    xyzList.Add((float)(w.X * FeetToMeters));
+                    xyzList.Add((float)(w.Y * FeetToMeters));
+                    xyzList.Add((float)(w.Z * FeetToMeters));
+                }
+            }
+
+            int count = xyzList.Count / 3;
+            if (count == 0) return 0;
+
+            using var fs = new FileStream(outPlyPath, FileMode.Create, FileAccess.Write, FileShare.None);
+            using var bw = new BinaryWriter(fs);
+            string header =
+                "ply\n" +
+                "format binary_little_endian 1.0\n" +
+                $"element vertex {count}\n" +
+                "property float x\n" +
+                "property float y\n" +
+                "property float z\n" +
+                "end_header\n";
+            bw.Write(System.Text.Encoding.ASCII.GetBytes(header));
+            for (int i = 0; i < xyzList.Count; i++)
+            {
+                bw.Write(xyzList[i]);
+            }
+            return count;
+        }
     }
 
     [Transaction(TransactionMode.Manual)]
@@ -134,16 +177,74 @@ namespace AV.Shift.RevitAddin.Commands
                 return Result.Failed;
             }
 
-            var cloudDlg = new OpenFileDialog
+            string outDir = Path.Combine(Path.GetTempPath(), "av_shift_s2b_" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            Directory.CreateDirectory(outDir);
+
+            // Check if the user has selected PointCloudInstances or if any exist in the active model
+            var selectedClouds = uidoc.Selection.GetElementIds()
+                .Select(id => doc.GetElement(id))
+                .OfType<PointCloudInstance>()
+                .ToList();
+            var allModelClouds = new FilteredElementCollector(doc)
+                .OfClass(typeof(PointCloudInstance))
+                .Cast<PointCloudInstance>()
+                .ToList();
+
+            string? cloudPath = null;
+            if (allModelClouds.Count > 0)
             {
-                Title = "AV Shift — Select Point Cloud for Auto-Build",
-                Filter = "Point Clouds (*.e57;*.las;*.laz;*.ply;*.npz)|*.e57;*.las;*.laz;*.ply;*.npz|All Files (*.*)|*.*",
-            };
-            if (cloudDlg.ShowDialog() != true)
-            {
-                return Result.Cancelled;
+                var targetClouds = selectedClouds.Count > 0 ? selectedClouds : allModelClouds;
+                string names = string.Join(", ", targetClouds.Select(c => c.Name).Take(3));
+                if (targetClouds.Count > 3) names += $" (+{targetClouds.Count - 3} more)";
+
+                var srcDlg = new TaskDialog("AV Shift — Select Point Cloud Source")
+                {
+                    MainInstruction = selectedClouds.Count > 0
+                        ? $"Use {selectedClouds.Count} selected point cloud(s) in this model?"
+                        : $"Found {allModelClouds.Count} point cloud(s) linked in this model.",
+                    MainContent = $"Model point cloud(s): {names}",
+                    CommonButtons = TaskDialogCommonButtons.Cancel,
+                };
+                srcDlg.AddCommandLink(
+                    TaskDialogCommandLinkId.CommandLink1,
+                    selectedClouds.Count > 0
+                        ? $"Use Selected Model Point Cloud(s) ({selectedClouds.Count})"
+                        : $"Use Point Cloud(s) in Active Model ({allModelClouds.Count})",
+                    "Extracts 3D points directly from the linked .rcp/.rcs point cloud(s) in Revit coordinates — no file browser needed.");
+                srcDlg.AddCommandLink(
+                    TaskDialogCommandLinkId.CommandLink2,
+                    "Browse for Point Cloud File on Disk...",
+                    "Select an external .e57, .las, .laz, .ply, or .npz file.");
+
+                TaskDialogResult choice = srcDlg.Show();
+                if (choice == TaskDialogResult.Cancel) return Result.Cancelled;
+
+                if (choice == TaskDialogResult.CommandLink1)
+                {
+                    string plyPath = Path.Combine(outDir, "revit_model_cloud.ply");
+                    int ptCount = ShiftHelpers.ExtractRevitPointCloudsToPly(targetClouds, plyPath);
+                    if (ptCount == 0)
+                    {
+                        TaskDialog.Show("AV Shift", "No points could be read from the linked Revit point cloud(s).");
+                        return Result.Failed;
+                    }
+                    cloudPath = plyPath;
+                }
             }
-            string cloudPath = cloudDlg.FileName;
+
+            if (string.IsNullOrEmpty(cloudPath))
+            {
+                var cloudDlg = new OpenFileDialog
+                {
+                    Title = "AV Shift — Select Point Cloud for Auto-Build",
+                    Filter = "Point Clouds (*.e57;*.las;*.laz;*.ply;*.npz)|*.e57;*.las;*.laz;*.ply;*.npz|All Files (*.*)|*.*",
+                };
+                if (cloudDlg.ShowDialog() != true)
+                {
+                    return Result.Cancelled;
+                }
+                cloudPath = cloudDlg.FileName;
+            }
 
             string? bundlePath = null;
             TaskDialogResult useBundle = TaskDialog.Show(
@@ -162,9 +263,6 @@ namespace AV.Shift.RevitAddin.Commands
                     bundlePath = bundleDlg.FileName;
                 }
             }
-
-            string outDir = Path.Combine(Path.GetTempPath(), "av_shift_s2b_" + Guid.NewGuid().ToString("N").Substring(0, 8));
-            Directory.CreateDirectory(outDir);
 
             string pythonExe = ShiftHelpers.ResolvePythonExe(repoRoot!);
             string scriptPath = Path.Combine(repoRoot!, "scripts", "process_scan_bundle.py");
