@@ -485,16 +485,18 @@ def main():
     parser = argparse.ArgumentParser(description="Run end-to-end Scan2BIM on an E57 cloud and optional NavVis .bundle.")
     parser.add_argument(
         "--e57",
-        default=r"C:\Users\ChristopherAllen\Downloads",
-        help="Path to .e57/.las/.ply file or directory containing it",
+        "--input",
+        dest="e57",
+        default=None,
+        help="Path to .e57/.las/.ply/.npz file or directory containing it",
     )
     parser.add_argument(
         "--bundle",
-        default=r"C:\Users\ChristopherAllen\Downloads\261113_2525_Belmont_2026-11-18.bundle",
+        default=None,
         help="Optional path to NavVis .bundle file or extracted folder",
     )
-    parser.add_argument("--project", default="2525_Belmont", help="Project name")
-    parser.add_argument("--out-dir", default=os.path.join(REPO_ROOT, "data"), help="Output directory")
+    parser.add_argument("--project", default="Scan2BIM_Project", help="Project name")
+    parser.add_argument("--out-dir", "--out", dest="out_dir", default=os.path.join(REPO_ROOT, "data"), help="Output directory")
     parser.add_argument("--voxel-size", type=float, default=0.05, help="Voxel decimation grid size in meters")
     parser.add_argument("--pano-source", default=None, help="Optional .e57 (with images2D) or NavVis .bundle for panorama vision fusion")
     parser.add_argument("--no-vision", action="store_true", help="Disable GPU panorama vision detection")

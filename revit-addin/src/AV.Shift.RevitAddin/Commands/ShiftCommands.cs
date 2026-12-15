@@ -266,7 +266,9 @@ namespace AV.Shift.RevitAddin.Commands
 
             string pythonExe = ShiftHelpers.ResolvePythonExe(repoRoot!);
             string scriptPath = Path.Combine(repoRoot!, "scripts", "process_scan_bundle.py");
-            string args = $"\"{scriptPath}\" --input \"{cloudPath}\" --out \"{outDir}\"";
+            string projSlug = Regex.Replace(doc.Title ?? "AVShift_Project", @"[^a-zA-Z0-9_]+", "_").Trim('_');
+            if (string.IsNullOrEmpty(projSlug)) projSlug = "AVShift_Project";
+            string args = $"\"{scriptPath}\" --e57 \"{cloudPath}\" --out-dir \"{outDir}\" --project \"{projSlug}\"";
             if (!string.IsNullOrEmpty(bundlePath))
             {
                 args += $" --bundle \"{bundlePath}\"";
