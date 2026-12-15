@@ -114,14 +114,30 @@ namespace AV.Shift.RevitAddin.Commands
 
         public static int ExtractRevitPointCloudsToPly(IList<PointCloudInstance> clouds, string outPlyPath)
         {
-            var plane = Plane.CreateByNormalAndOrigin(XYZ.BasisZ, new XYZ(0, 0, -1e6));
-            PointCloudFilter filter = PointCloudFilterFactory.CreateMultiPlaneFilter(new List<Plane> { plane });
-
             var xyzList = new List<float>(300_000);
-            int maxPerCloud = Math.Max(100_000, 999_999 / Math.Max(1, clouds.Count));
+            int maxPerCloud = Math.Max(100_000, 950_000 / Math.Max(1, clouds.Count));
 
             foreach (PointCloudInstance pc in clouds)
             {
+                BoundingBoxXYZ? bb = pc.get_BoundingBox(null);
+                double minX = (bb != null ? bb.Min.X : -5000.0) - 5.0;
+                double minY = (bb != null ? bb.Min.Y : -5000.0) - 5.0;
+                double minZ = (bb != null ? bb.Min.Z : -5000.0) - 5.0;
+                double maxX = (bb != null ? bb.Max.X : 5000.0) + 5.0;
+                double maxY = (bb != null ? bb.Max.Y : 5000.0) + 5.0;
+                double maxZ = (bb != null ? bb.Max.Z : 5000.0) + 5.0;
+
+                var planes = new List<Plane>
+                {
+                    Plane.CreateByNormalAndOrigin(XYZ.BasisX, new XYZ(minX, 0.0, 0.0)),
+                    Plane.CreateByNormalAndOrigin(-XYZ.BasisX, new XYZ(maxX, 0.0, 0.0)),
+                    Plane.CreateByNormalAndOrigin(XYZ.BasisY, new XYZ(0.0, minY, 0.0)),
+                    Plane.CreateByNormalAndOrigin(-XYZ.BasisY, new XYZ(0.0, maxY, 0.0)),
+                    Plane.CreateByNormalAndOrigin(XYZ.BasisZ, new XYZ(0.0, 0.0, minZ)),
+                    Plane.CreateByNormalAndOrigin(-XYZ.BasisZ, new XYZ(0.0, 0.0, maxZ)),
+                };
+                PointCloudFilter filter = PointCloudFilterFactory.CreateMultiPlaneFilter(planes);
+
                 Transform tr = pc.GetTransform();
                 PointCollection pts = pc.GetPoints(filter, 0.05, maxPerCloud);
                 foreach (CloudPoint cp in pts)
